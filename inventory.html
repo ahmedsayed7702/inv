@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تخزين بيانات الأصناف</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #e8f5e9 0%, #b2dfdb 40%, #a5d6a7 80%, #c8e6c9 100%);
+            font-family: 'Cairo', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 98vw;
+            width: 100%;
+            margin: 20px auto;
+            background: #f6fff7;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(76,175,80,0.08);
+            padding: 16px 8px;
+        }
+        h2 {
+            text-align: center;
+            color: #388e3c;
+            margin-bottom: 18px;
+            font-size: 1.3rem;
+        }
+        form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px 0;
+            margin-bottom: 24px;
+        }
+        label {
+            color: #388e3c;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: block;
+            font-size: 1rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #a5d6a7;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            background: #e8f5e9;
+            transition: border 0.2s;
+            box-sizing: border-box;
+        }
+        input:focus, textarea:focus {
+            border-color: #388e3c;
+            outline: none;
+        }
+        .full-width {
+            grid-column: 1 / 2;
+        }
+        button {
+            background: linear-gradient(90deg, #388e3c 0%, #8bc34a 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 0;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(56,142,60,0.12);
+            transition: background 0.2s, transform 0.2s;
+            width: 100%;
+        }
+        button:active {
+            background: linear-gradient(90deg, #8bc34a 0%, #388e3c 100%);
+            transform: scale(0.98);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            overflow: hidden;
+            font-size: 0.95rem;
+        }
+        th, td {
+            padding: 10px 4px;
+            text-align: center;
+            border-bottom: 1px solid #c8e6c9;
+        }
+        th {
+            background: #388e3c;
+            color: #fff;
+            font-weight: 700;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 8px 2px;
+            }
+            h2 {
+                font-size: 1.1rem;
+            }
+            th, td {
+                font-size: 0.9rem;
+                padding: 7px 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="text-align:center; margin-bottom:12px;">
+            <img src="https://i.ibb.co/XkWsHDfS/logo.png" alt="Company Logo" style="max-width:120px; width:40vw; height:auto; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.10);">
+        </div>
+        <h2>تخزين بيانات الأصناف</h2>
+        <form id="itemForm">
+            <div>
+                <label for="itemName">اسم الصنف</label>
+                <input type="text" id="itemName" required>
+            </div>
+            <div>
+                <label for="size">المقاس</label>
+                <input type="text" id="size" required>
+            </div>
+            <div>
+                <label for="price">السعر</label>
+                <input type="number" id="price" required>
+            </div>
+            <div>
+                <label for="supplier">اسم المورد</label>
+                <input type="text" id="supplier" required>
+            </div>
+            <div>
+                <label for="presenter">المقدم</label>
+                <input type="text" id="presenter" required>
+            </div>
+            <div class="full-width">
+                <label for="notes">ملاحظات</label>
+                <textarea id="notes" rows="2"></textarea>
+            </div>
+            <div class="full-width" style="text-align:center;">
+                <button type="submit">إضافة الصنف</button>
+            </div>
+        </form>
+        <table id="itemsTable">
+            <thead>
+                <tr>
+                    <th>اسم الصنف</th>
+                    <th>المقاس</th>
+                    <th>السعر</th>
+                    <th>اسم المورد</th>
+                    <th>المقدم</th>
+                    <th>ملاحظات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- سيتم إضافة الصفوف هنا -->
+            </tbody>
+        </table>
+    </div>
+    <script>
+        // Load data from localStorage
+        const form = document.getElementById('itemForm');
+        const tableBody = document.querySelector('#itemsTable tbody');
+        function loadItems() {
+            const items = JSON.parse(localStorage.getItem('itemsData') || '[]');
+            tableBody.innerHTML = '';
+            items.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.itemName}</td>
+                    <td>${item.size}</td>
+                    <td>${item.price}</td>
+                    <td>${item.supplier}</td>
+                    <td>${item.presenter}</td>
+                    <td>${item.notes}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        loadItems();
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const itemName = document.getElementById('itemName').value;
+            const size = document.getElementById('size').value;
+            const price = document.getElementById('price').value;
+            const supplier = document.getElementById('supplier').value;
+            const presenter = document.getElementById('presenter').value;
+            const notes = document.getElementById('notes').value;
+            const items = JSON.parse(localStorage.getItem('itemsData') || '[]');
+            items.push({ itemName, size, price, supplier, presenter, notes });
+            localStorage.setItem('itemsData', JSON.stringify(items));
+            loadItems();
+            form.reset();
+        });
+    </script>
+</body>
+</html>
